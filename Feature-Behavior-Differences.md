@@ -30,3 +30,5 @@ The effects this has is that your configured `shareMulti` value (The "N" in Pay 
 This fork addresses this issue by configuring an additional SQL config value that forces the pool to retain up to a minimum effort percentage worth of shares in the pool database even if longRunner would normally want to remove them.
 
 Whatever "minEffortRetention" is set to within your SQL config will be the round effort that your pool will accurate record up to and accurately payout your miners up to.  The value is defaulted to 750% Effort.  This means if your pool experiences a round where effort fluctuates beyond 750%, it risks experiencing this same original problem.  The higher you set this value, the larger your LMDB becomes on disk.  For networks with stable difficulty, you can probably lower this.
+
+The downside to fixing this very clear bug is that pools running this fork will "appear" to be having worst luck on their blocks.  In reality, the other nodejs-pools are falsely under reporting their effort.
